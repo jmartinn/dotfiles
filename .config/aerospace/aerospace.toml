@@ -170,6 +170,10 @@ run = 'move-node-to-workspace 2'
 if.app-id = 'com.apple.Safari'
 run = 'move-node-to-workspace 2'
 
+[[on-window-detected]]
+if.app-id = 'org.ladybird.Ladybird'
+run = 'move-node-to-workspace 2'
+
 # 4 — AutoCAD main window (requires AeroSpace support for AXDocumentWindow)
 [[on-window-detected]]
 if.app-id = 'com.autodesk.AutoCAD2027'

@@ -52,3 +52,9 @@
 	ci = commit
 	st = status
 	lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
+[credential "https://origin.cursor.com/git"]
+	helper = 
+	helper = !/Users/jmartinn/.local/bin/origin credential-helper
+[credential "https://origin.cursor.com"]
+	helper = 
+	helper = !/Users/jmartinn/.local/bin/origin credential-helper

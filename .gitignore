@@ -30,3 +30,6 @@ bin/pi
 .config/herdr/*
 !.config/herdr/config.toml
 !.config/herdr/com.jmartinn.herdr-server.plist
+
+# Local shell secrets
+.zshenv.local

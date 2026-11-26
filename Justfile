@@ -39,7 +39,8 @@ check:
 # Update Homebrew packages from the Brewfile
 update:
     brew update
-    brew upgrade
+    brew upgrade --formula
+    brew upgrade --cask $(brew list --cask | grep -vx obs)
     brew bundle --file=brew/Brewfile
 
 # Snapshot current Homebrew state back into the Brewfile
@@ -90,3 +91,8 @@ herdr-host-stop:
 
 herdr-host-status:
     ./bin/herdr-host status
+
+# Fix OBS virtual camera "code signature invalid" (staples the notarization ticket sysextd needs)
+obs-fix:
+    xcrun stapler staple /Applications/OBS.app
+    codesign --verify --deep --strict /Applications/OBS.app

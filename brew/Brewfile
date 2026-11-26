@@ -119,6 +119,7 @@ cask "ghostty"
 cask "google-chrome"
 cask "mullvad-vpn"
 cask "ngrok"
+# OBS: pinned + never upgraded via brew; update in-app (brew breaks the virtual camera system extension signature)
 cask "obs"
 cask "obsidian"
 cask "rar"

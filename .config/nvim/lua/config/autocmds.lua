@@ -56,9 +56,18 @@ autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
 -- Wrap and spell check in text files
 autocmd("FileType", {
   group = augroup("wrap_spell", { clear = true }),
-  pattern = { "gitcommit", "markdown", "text" },
+  pattern = { "gitcommit", "markdown", "text", "tex" },
   callback = function()
     vim.opt_local.wrap = true
     vim.opt_local.spell = true
+  end,
+})
+
+-- Conceal math symbols (VimTeX); the global default is conceallevel=0
+autocmd("FileType", {
+  group = augroup("tex_conceal", { clear = true }),
+  pattern = { "tex", "plaintex" },
+  callback = function()
+    vim.opt_local.conceallevel = 2
   end,
 })

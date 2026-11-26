@@ -8,6 +8,7 @@ opt.numberwidth = 4
 opt.signcolumn = "yes"
 
 -- UI
+opt.winborder = "rounded" -- default border for all floating windows (0.11+)
 opt.cmdheight = 0
 opt.pumblend = 0
 opt.showtabline = 0
@@ -15,7 +16,7 @@ opt.showcmd = false
 opt.ruler = false
 opt.title = true
 opt.titlelen = 0
-opt.guicursor = ""
+opt.guicursor = "" -- leave cursor shape to the terminal
 opt.guifont = "monospace:h17"
 opt.fillchars = { eob = " ", stl = " " }
 
@@ -64,7 +65,6 @@ opt.completeopt = { "menuone", "noselect" }
 opt.spelllang = { "en", "es" }
 
 -- Misc
-opt.fileencoding = "utf-8"
 opt.conceallevel = 0
 opt.shortmess:append("c")
 opt.iskeyword:append("-")

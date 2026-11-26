@@ -45,9 +45,6 @@ map("n", "<S-Tab>", "<cmd>BufferLineCycleNext<CR>", opts)
 map("n", "<leader>bd", function() bufdelete(false) end, { desc = "Delete buffer" })
 map("n", "Q", function() bufdelete(false) end, opts)
 
--- Clear search highlight
-map("n", "<Esc>", ":nohlsearch<CR>", opts)
-
 -- Better indenting (stay in visual mode)
 map("v", "<", "<gv", opts)
 map("v", ">", ">gv", opts)
@@ -68,9 +65,9 @@ map("n", "N", "Nzzzv", opts)
 map("v", "p", '"_dP', opts)
 
 -- Quick save/quit
-map("n", "<leader>w", ":w<CR>", { desc = "Save" })
-map("n", "<leader>q", ":q<CR>", { desc = "Quit" })
+map("n", "<leader>w", "<cmd>write<CR>", { desc = "Save", silent = true })
+map("n", "<leader>q", "<cmd>quit<CR>", { desc = "Quit", silent = true })
 
 -- Split windows
-map("n", "<leader>sv", ":vsplit<CR>", { desc = "Split vertical" })
-map("n", "<leader>sh", ":split<CR>", { desc = "Split horizontal" })
+map("n", "<leader>sv", "<cmd>vsplit<CR>", { desc = "Split vertical", silent = true })
+map("n", "<leader>sh", "<cmd>split<CR>", { desc = "Split horizontal", silent = true })

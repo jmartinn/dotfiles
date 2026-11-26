@@ -13,7 +13,7 @@ function M.config()
     swift = { "swiftlint" },
   }
 
-  vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "InsertLeave" }, {
+  vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
     group = vim.api.nvim_create_augroup("lint", { clear = true }),
     callback = function()
       lint.try_lint(nil, { ignore_errors = true })

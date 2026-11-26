@@ -6,15 +6,23 @@ local autocmd = vim.api.nvim_create_autocmd
 autocmd("TextYankPost", {
   group = augroup("highlight_yank", { clear = true }),
   callback = function()
-    vim.highlight.on_yank { timeout = 200 }
+    vim.hl.on_yank { timeout = 200 }
   end,
 })
 
--- Remove trailing whitespace on save
+-- Remove trailing whitespace on save (keeps cursor/view; skips Markdown,
+-- where two trailing spaces are a hard line break, and diffs/patches)
 autocmd("BufWritePre", {
   group = augroup("trim_whitespace", { clear = true }),
-  pattern = "*",
-  command = [[%s/\s\+$//e]],
+  callback = function(event)
+    local bo = vim.bo[event.buf]
+    if not bo.modifiable or bo.binary or vim.tbl_contains({ "markdown", "diff", "gitsendemail" }, bo.filetype) then
+      return
+    end
+    local view = vim.fn.winsaveview()
+    vim.cmd [[keepjumps keeppatterns silent! %s/\s\+$//e]]
+    vim.fn.winrestview(view)
+  end,
 })
 
 -- Resize splits on window resize

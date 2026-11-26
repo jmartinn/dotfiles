@@ -36,24 +36,17 @@ function M.config()
       map("gr", vim.lsp.buf.references, "Go to references")
       map("gI", vim.lsp.buf.implementation, "Go to implementation")
       map("K", function()
-        vim.lsp.buf.hover { border = "rounded" }
+        vim.lsp.buf.hover()
       end, "Hover documentation")
       map("<leader>la", vim.lsp.buf.code_action, "Code action")
       map("<leader>lr", vim.lsp.buf.rename, "Rename")
       map("gl", vim.diagnostic.open_float, "Line diagnostics")
-      map("<leader>ld", vim.diagnostic.open_float, "Line diagnostics")
       map("[d", function()
         vim.diagnostic.jump { count = -1, float = true }
       end, "Previous diagnostic")
       map("]d", function()
         vim.diagnostic.jump { count = 1, float = true }
       end, "Next diagnostic")
-      map("<leader>lj", function()
-        vim.diagnostic.jump { count = 1, float = true }
-      end, "Next diagnostic")
-      map("<leader>lk", function()
-        vim.diagnostic.jump { count = -1, float = true }
-      end, "Previous diagnostic")
       map("<leader>lq", vim.diagnostic.setloclist, "Diagnostics quickfix")
     end,
   })
@@ -75,7 +68,6 @@ function M.config()
     float = {
       focusable = true,
       style = "minimal",
-      border = "rounded",
       source = true,
       header = "",
       prefix = "",
@@ -121,6 +113,8 @@ function M.config()
       "yamlls",
       "lemminx",
       "taplo",
+      "marksman",
+      "texlab",
     },
   }
 

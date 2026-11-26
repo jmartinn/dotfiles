@@ -1,4 +1,4 @@
--- Minimal Neovim Config
+-- Neovim Config
 -- Structure: lua/config/ for settings, lua/plugins/ for plugin specs
 
 -- Load core settings first (before plugins)

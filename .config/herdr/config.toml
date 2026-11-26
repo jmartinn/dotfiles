@@ -1,8 +1,9 @@
 onboarding = false
 
 [theme]
-name = "tokyo-night"
+name = "gruvbox"
 
+auto_switch = false
 [terminal]
 new_cwd = "follow"
 

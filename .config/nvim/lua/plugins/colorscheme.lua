@@ -1,15 +1,15 @@
 local M = {
-  "ellisonleao/gruvbox.nvim",
+  "folke/tokyonight.nvim",
   lazy = false,
   priority = 1000,
 }
 
 function M.config()
-  -- Let Neovim detect dark/light from the terminal; match Ghostty's hard contrast.
-  require("gruvbox").setup {
-    contrast = "hard",
+  -- `style` is rewritten by bin/theme-set (night/storm/moon).
+  require("tokyonight").setup {
+    style = "night",
   }
-  vim.cmd.colorscheme "gruvbox"
+  vim.cmd.colorscheme "tokyonight"
 end
 
 return M

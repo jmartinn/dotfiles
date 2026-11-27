@@ -22,7 +22,7 @@ just bootstrap-dry    # preview without executing
 just stow / restow    # deploy/redeploy symlinks
 just update           # brew update + upgrade + bundle
 just brew-dump        # snapshot installed packages to Brewfile
-just theme <variant>  # sync tokyonight variant (night/storm/moon/day) across apps
+just theme <variant>  # sync tokyonight variant (night/storm/moon) across apps
 
 # Direct equivalents
 ./scripts/run [--dry] [filter]     # modular, idempotent setup scripts in scripts/runs/

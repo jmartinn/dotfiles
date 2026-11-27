@@ -21,7 +21,7 @@ require("lazy").setup({
     lazy = true,
   },
   install = {
-    colorscheme = { "gruvbox", "habamax" },
+    colorscheme = { "tokyonight", "habamax" },
   },
   checker = {
     enabled = false,

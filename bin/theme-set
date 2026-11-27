@@ -14,13 +14,13 @@ Usage: theme-set <variant>
 
 Variants:
   night    Dark blue (default)
-  storm    Dark slate
+  storm    Dark slate (lighter)
   moon     Dark with purple tint
-  day      Light
 
-Updates: Ghostty, tmux, Neovim (tokyonight.nvim), Zed.
+Updates: Ghostty, tmux (tokyonight.conf palette), Neovim (tokyonight.nvim), Zed (dark slot).
+herdr stays on its built-in tokyo-night theme.
 After switching, reload: tmux source-file ~/.config/tmux/tmux.conf,
-ghostty cmd+shift+,, nvim :Lazy reload, Zed reopens automatically.
+ghostty cmd+shift+,, nvim restart, Zed reopens automatically.
 EOF
 }
 
@@ -28,36 +28,39 @@ EOF
 
 case "$1" in
     -h|--help)  usage; exit 0 ;;
-    --list)     echo "night storm moon day"; exit 0 ;;
+    --list)     echo "night storm moon"; exit 0 ;;
 esac
 
 variant="$1"
-case "$variant" in
-    night|storm|moon|day) ;;
-    *) echo "Unknown variant: $variant"; usage; exit 1 ;;
-esac
 
-# Per-app identifiers for the chosen variant.
+# Per-app identifiers and tmux palette (bg fg surface muted red green yellow blue cyan).
 case "$variant" in
-    night) ghostty="TokyoNight Night"; zed="Tokyo Night" ;;
-    storm) ghostty="TokyoNight Storm"; zed="Tokyo Night Storm" ;;
-    moon)  ghostty="TokyoNight Moon";  zed="Tokyo Night Moon" ;;
-    day)   ghostty="TokyoNight Day";   zed="Tokyo Night Day" ;;
+    night)
+        ghostty="TokyoNight Night"; zed="Tokyo Night"
+        palette=(1a1b26 c0caf5 292e42 737aa2 f7768e 9ece6a e0af68 7aa2f7 7dcfff) ;;
+    storm)
+        ghostty="TokyoNight Storm"; zed="Tokyo Night Storm"
+        palette=(24283b c0caf5 292e42 737aa2 f7768e 9ece6a e0af68 7aa2f7 7dcfff) ;;
+    moon)
+        ghostty="TokyoNight Moon";  zed="Tokyo Night Moon"
+        palette=(222436 c8d3f5 2f334d 7a88cf ff757f c3e88d ffc777 82aaff 86e1fc) ;;
+    *) echo "Unknown variant: $variant"; usage; exit 1 ;;
 esac
 
 # Ghostty: `theme = ...`
 sed -i '' -E "s|^theme = .*|theme = ${ghostty}|" "$DOTFILES/.config/ghostty/config"
 
-# tmux: `set -g @tokyo-night-tmux_theme <variant>`
-sed -i '' -E "s|^(set -g @tokyo-night-tmux_theme )[a-z]+|\1${variant}|" "$DOTFILES/.config/tmux/tmux.conf"
+# tmux: rewrite the `%hidden <role>='#rrggbb'` palette lines
+roles=(bg fg surface muted red green yellow blue cyan)
+for i in "${!roles[@]}"; do
+    sed -i '' -E "s|^(%hidden ${roles[$i]}=)'#[0-9a-fA-F]+'|\1'#${palette[$i]}'|" \
+        "$DOTFILES/.config/tmux/tokyonight.conf"
+done
 
 # Neovim: `style = "<variant>"` inside tokyonight setup
-sed -i '' -E "s|(style = )\"[a-z]+\"|\1\"${variant}\"|" "$DOTFILES/.config/nvim/lua/plugins/colorscheme.lua"
+sed -i '' -E "s|^([[:space:]]*style = )\"[a-z]+\"|\1\"${variant}\"|" "$DOTFILES/.config/nvim/lua/plugins/colorscheme.lua"
 
 # Zed: `"dark": "<zed identifier>"` — only swap the dark slot
 sed -i '' -E "s|(\"dark\": )\"[^\"]+\"|\1\"${zed}\"|" "$DOTFILES/.config/zed/settings.json"
 
 echo "Switched to tokyo-night/${variant}."
-echo "Reload tmux:   tmux source-file ~/.config/tmux/tmux.conf"
-echo "Reload nvim:   :colorscheme tokyonight-${variant}"
-echo "Ghostty/Zed reload from their UIs."

@@ -33,3 +33,6 @@ bin/pi
 
 # Local shell secrets
 .zshenv.local
+
+# Tool-generated
+.config/origin-cli/

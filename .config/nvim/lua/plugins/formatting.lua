@@ -28,6 +28,8 @@ function M.config()
       python = { "ruff_format" },
       go = { "gofmt" },
       rust = { "rustfmt" },
+      c = { "clang_format" },
+      cpp = { "clang_format" },
       php = { "php_cs_fixer" },
       swift = { "swiftformat" },
       kotlin = { "ktlint" },

@@ -121,8 +121,9 @@ function M.config()
   -- Native TypeScript 7 projects provide their own `tsc --lsp` server.
   vim.lsp.enable "tsc"
 
-  -- Servers outside Mason: sourcekit-lsp ships with the Xcode toolchain.
+  -- Servers outside Mason: sourcekit-lsp and clangd ship with the Xcode toolchain.
   vim.lsp.enable "sourcekit"
+  vim.lsp.enable "clangd"
 
   -- JetBrains' official Homebrew package (Mason's CDN URL currently fails).
   vim.lsp.enable "kotlin_lsp"

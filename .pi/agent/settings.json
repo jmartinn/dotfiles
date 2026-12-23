@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "theme": "system",
   "defaultProvider": "anthropic",
   "defaultModel": "claude-sonnet-5-5",
@@ -12,7 +12,8 @@
   },
   "packages": [
     "git:github.com/dmmulroy/pi-web-tools@445836dcf4b6df202cd4a45ee641ec12eb86c36d",
-    "npm:@signalridge/pi-worktree@1.4.1"
+    "npm:@signalridge/pi-worktree@1.4.1",
+    "npm:pi-subagents@0.91.0"
   ],
   "tuiMode": "regular",
   "modelThinkingLevels": {
@@ -27,6 +28,8 @@
   "enableInstallTelemetry": false,
   "collapseChangelog": true,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@signalridge/pi-worktree@1.4.1\",\"scope\":\"user\"}": "1.4.1"
+    "{\"source\":\"npm:@signalridge/pi-worktree@1.4.1\",\"scope\":\"user\"}": "1.4.1",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0",
+    "{\"source\":\"npm:pi-subagents@0.91.0\",\"scope\":\"user\"}": "0.91.0"
   }
 }

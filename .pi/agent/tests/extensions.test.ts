@@ -6,26 +6,23 @@ import { fileURLToPath } from "node:url";
 import { SettingsManager } from "@earendil-works/pi-coding-agent";
 import { DefaultPackageManager } from "../../node_modules/@earendil-works/pi-coding-agent/dist/core/package-manager.js";
 
-import { continuationPrompt } from "../extensions/continue-after-compaction.ts";
 import { guardGitCommand } from "../extensions/git-guard.ts";
 import { environmentSecrets, redactText } from "../extensions/redact-secrets.ts";
 import { assistantText } from "../extensions/save-markdown.ts";
 import { deepgramKeychainLocation, resolveDeepgramApiKey } from "../extensions/dictate/deepgram-auth.ts";
 import { validateDeepgramApiKey } from "../../../bin/pi-deepgram-key.mjs";
 
-test("daily settings select Codex Sol with medium effort and reserve Astra with low effort", () => {
+test("daily settings select Sonnet 5.5 with medium effort", () => {
   const settings = JSON.parse(readFileSync(new URL("../settings.json", import.meta.url), "utf8"));
   const manager = SettingsManager.inMemory(settings);
 
-  assert.equal(manager.getDefaultProvider(), "openai-codex");
-  assert.equal(manager.getDefaultModel(), "gpt-6-sol");
+  assert.equal(manager.getDefaultProvider(), "anthropic");
+  assert.equal(manager.getDefaultModel(), "claude-sonnet-5-5");
   assert.equal(manager.getDefaultThinkingLevel(), "medium");
-  assert.equal(settings.modelThinkingLevels["openai-codex/gpt-6-sol"], "medium");
-  assert.equal(settings.modelThinkingLevels["openai-codex/gpt-6-astra"], "low");
   assert.notEqual(settings.compaction?.enabled, false);
 });
 
-test("resource discovery disables automatic continuation without removing useful extensions", async () => {
+test("resource discovery keeps useful extensions enabled", async () => {
   const settings = JSON.parse(readFileSync(new URL("../settings.json", import.meta.url), "utf8"));
   const agentDir = fileURLToPath(new URL("../", import.meta.url));
   const manager = new DefaultPackageManager({
@@ -36,8 +33,7 @@ test("resource discovery disables automatic continuation without removing useful
   const resources = await manager.resolve(async () => "error");
   const enabled = (suffix: string) => resources.extensions.find((entry) => entry.path.endsWith(suffix))?.enabled;
 
-  assert.equal(enabled("/extensions/continue-after-compaction.ts"), false);
-  for (const suffix of ["git-guard.ts", "redact-secrets.ts", "save-markdown.ts", "dictate/index.ts"]) {
+  for (const suffix of ["git-guard.ts", "redact-secrets.ts", "save-markdown.ts", "dictate/index.ts", "subagent/index.ts"]) {
     assert.equal(enabled(`/extensions/${suffix}`), true, suffix);
   }
 });
@@ -55,13 +51,6 @@ test("git guard makes git noninteractive", () => {
 test("git guard blocks hook bypass", () => {
   const result = guardGitCommand("git commit --no-verify -m nope");
   assert.equal(result.action, "block");
-});
-
-test("continuation prompt points to the active JSONL branch", () => {
-  const prompt = continuationPrompt("/tmp/session.jsonl", "entry-42");
-  assert.match(prompt, /parentId/);
-  assert.match(prompt, /entry-42/);
-  assert.match(prompt, /immediately perform the next unfinished step/);
 });
 
 test("assistant text keeps only text blocks", () => {

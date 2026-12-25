@@ -4,21 +4,14 @@
   "defaultProvider": "anthropic",
   "defaultModel": "claude-sonnet-5-5",
   "defaultThinkingLevel": "medium",
-  "extensions": [
-    "-extensions/continue-after-compaction.ts"
-  ],
   "warnings": {
     "anthropicExtraUsage": false
   },
   "packages": [
-    "git:github.com/dmmulroy/pi-web-tools@445836dcf4b6df202cd4a45ee641ec12eb86c36d",
-    "npm:@signalridge/pi-worktree@1.4.1",
-    "npm:pi-subagents@0.91.0"
+    "git:github.com/dmmulroy/pi-web-tools@445836dcf4b6df202cd4a45ee641ec12eb86c36d"
   ],
   "tuiMode": "regular",
   "modelThinkingLevels": {
-    "openai-codex/gpt-6-sol": "medium",
-    "openai-codex/gpt-6-astra": "low",
     "xai/grok-4.6": "high"
   },
   "outputPad": 1,
@@ -27,9 +20,12 @@
   },
   "enableInstallTelemetry": false,
   "collapseChangelog": true,
-  "extensionChangelogVersions": {
-    "{\"source\":\"npm:@signalridge/pi-worktree@1.4.1\",\"scope\":\"user\"}": "1.4.1",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0",
-    "{\"source\":\"npm:pi-subagents@0.91.0\",\"scope\":\"user\"}": "0.91.0"
-  }
+  "skills": [
+    "-skills/anatomy",
+    "-skills/better-ui",
+    "-skills/domain-modeling",
+    "-skills/rex",
+    "-skills/vercel-optimize",
+    "-skills/vercel-react-view-transitions"
+  ]
 }

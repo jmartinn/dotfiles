@@ -14,7 +14,7 @@ automatically-unhide-macos-hidden-apps = false
 # config-version 2 no longer infers these from workspace keybindings.
 persistent-workspaces = [
     '1', '2', '3', '4', '8', '9',
-    'A', 'B', 'C', 'D', 'E', 'F', 'M', 'N', 'O', 'P', 'T', 'V', 'W', 'X', 'Y',
+    'A', 'B', 'C', 'D', 'E', 'G', 'M', 'N', 'O', 'P', 'T', 'V', 'W', 'X', 'Y',
 ]
 
 # Keep the mouse with the focus, across windows and monitors.
@@ -87,7 +87,7 @@ enable-normalization-opposite-orientation-for-nested-containers = true
     alt-c = 'workspace C'   # code (Cursor)
     alt-d = 'workspace D'   # Discord
     alt-e = 'workspace E'   # editor (Zed)
-    alt-f = 'workspace F'   # Figma
+    alt-g = 'workspace G'   # Figma
     alt-m = 'workspace M'   # mail
     alt-n = 'workspace N'   # notes
     alt-o = 'workspace O'   # OBS
@@ -110,7 +110,7 @@ enable-normalization-opposite-orientation-for-nested-containers = true
     alt-shift-c = 'move-node-to-workspace C'
     alt-shift-d = 'move-node-to-workspace D'
     alt-shift-e = 'move-node-to-workspace E'
-    alt-ctrl-f = 'move-node-to-workspace F'   # alt-shift-f is fullscreen
+    alt-shift-g = 'move-node-to-workspace G'
     alt-shift-m = 'move-node-to-workspace M'
     alt-shift-n = 'move-node-to-workspace N'
     alt-shift-o = 'move-node-to-workspace O'
@@ -218,10 +218,10 @@ run = 'move-node-to-workspace D'
 if.app-id = 'dev.zed.Zed'
 run = 'move-node-to-workspace E'
 
-# F — Figma
+# G — Figma
 [[on-window-detected]]
 if.app-id = 'com.figma.Desktop'
-run = 'move-node-to-workspace F'
+run = 'move-node-to-workspace G'
 
 # M — mail
 [[on-window-detected]]

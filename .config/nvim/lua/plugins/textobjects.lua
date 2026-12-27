@@ -81,11 +81,6 @@ function M.config()
   map_move("]C", move.goto_next_end, "@class.outer", "Next class end")
   map_move("[c", move.goto_previous_start, "@class.outer", "Previous class start")
   map_move("[C", move.goto_previous_end, "@class.outer", "Previous class end")
-
-  -- Make movements repeatable with ; and ,
-  local ts_repeat = require("nvim-treesitter-textobjects.repeatable_move")
-  vim.keymap.set({ "n", "x", "o" }, ";", ts_repeat.repeat_last_move_next)
-  vim.keymap.set({ "n", "x", "o" }, ",", ts_repeat.repeat_last_move_previous)
 end
 
 return M

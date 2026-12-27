@@ -35,14 +35,15 @@ macos-titlebar-style=transparent
 macos-titlebar-proxy-icon = hidden
 
 # Always show 'ghostty' as the title
-title = ghostty
+title = "👻 ghostty"
 
 # Window settings
 window-padding-x = 8
 window-padding-y = 6
 window-padding-balance = true
-window-save-state = always
+window-save-state = default
 window-colorspace = "display-p3"
+macos-window-buttons = hidden
 
 # Cell height
 adjust-cell-height = 15%
@@ -50,4 +51,3 @@ adjust-cell-height = 15%
 # Mouse settings
 mouse-hide-while-typing = true
 mouse-scroll-multiplier = 2
-keybind = shift+enter=text:\x1b\r

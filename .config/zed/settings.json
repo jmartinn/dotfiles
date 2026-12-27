@@ -81,9 +81,6 @@
     "cursor": {
       "type": "registry"
     },
-    "codex-acp": {
-      "type": "registry"
-    },
     "claude-acp": {
       "default_config_options": {
         "mode": "acceptEdits",

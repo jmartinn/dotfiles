@@ -190,10 +190,6 @@ run = 'move-node-to-workspace A'
 if.app-id = 'com.openai.chat'
 run = 'move-node-to-workspace A'
 
-[[on-window-detected]]
-if.app-id = 'com.openai.codex'
-run = 'move-node-to-workspace A'
-
 # B — database
 [[on-window-detected]]
 if.app-id = 'com.tinyapp.TablePlus'

@@ -18,7 +18,6 @@ Variants:
   moon     Dark with purple tint
 
 Updates: Ghostty, tmux (tokyonight.conf palette), Neovim (tokyonight.nvim), Zed (dark slot).
-herdr stays on its built-in tokyo-night theme.
 After switching, reload: tmux source-file ~/.config/tmux/tmux.conf,
 ghostty cmd+shift+,, nvim restart, Zed reopens automatically.
 EOF

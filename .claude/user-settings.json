@@ -34,7 +34,6 @@
   "skillOverrides": {
     "code-review": "user-invocable-only",
     "diagnose": "user-invocable-only",
-    "herdr": "user-invocable-only",
     "research": "user-invocable-only",
     "tdd": "user-invocable-only"
   },

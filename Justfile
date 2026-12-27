@@ -65,33 +65,6 @@ status:
     @echo "Branch: $(git branch --show-current)"
     @echo "Ahead/behind: $(git rev-list --left-right --count origin/master...HEAD | awk '{print $2 " ahead, " $1 " behind origin/master"}')"
 
-# Validate Herdr config and installed agent integrations
-herdr-check:
-    herdr config check
-    herdr integration status
-
-# Refresh generated integrations and the user-level skill after `herdr update`
-herdr-refresh:
-    herdr integration install claude
-    herdr integration install codex
-    mkdir -p .claude/skills/herdr
-    herdr --skill > .claude/skills/herdr/SKILL.md.tmp
-    mv .claude/skills/herdr/SKILL.md.tmp .claude/skills/herdr/SKILL.md
-    herdr config check
-
-# Opt this Mac into running Herdr from the logged-in GUI domain at login
-herdr-host-install:
-    ./bin/herdr-host install
-
-herdr-host-start:
-    ./bin/herdr-host start
-
-herdr-host-stop:
-    ./bin/herdr-host stop
-
-herdr-host-status:
-    ./bin/herdr-host status
-
 # Fix OBS virtual camera "code signature invalid" (staples the notarization ticket sysextd needs)
 obs-fix:
     xcrun stapler staple /Applications/OBS.app

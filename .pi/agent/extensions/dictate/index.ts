@@ -22,7 +22,8 @@
  *
  * Requires:
  *   - sox installed (`brew install sox` — provides the `rec` command)
- *   - DEEPGRAM_API_KEY environment variable set
+ *   - a Deepgram API key in the login Keychain, or DEEPGRAM_API_KEY
+ *     Store or rotate the Keychain key with /deepgram-key.
  *
  * Streaming model: audio is sent to Deepgram while you talk; the server
  * transcribes in real time and emits per-utterance "final" results. We
@@ -36,7 +37,11 @@ import { matchesKey, isKeyRelease, isKeyRepeat } from "@earendil-works/pi-tui";
 import { spawn, type ChildProcessByStdio } from "node:child_process";
 import type { Readable } from "node:stream";
 import { appendFileSync } from "node:fs";
-import { getDeepgramApiKey } from "./deepgram-auth.ts";
+import {
+  getDeepgramApiKey,
+  storeDeepgramApiKey,
+  validateDeepgramApiKey,
+} from "./deepgram-auth.ts";
 
 // Optional forensic logging: run pi with DICTATE_DEBUG=1 to append timestamped
 // lifecycle events (listener hits, toggles, ws open/error/close with their
@@ -305,7 +310,7 @@ export default function (pi: ExtensionAPI) {
   const startDictation = (ctx: ExtensionContext) => {
     const apiKey = getDeepgramApiKey();
     if (!apiKey) {
-      ctx.ui.notify("No Deepgram API key found. Run 'pi-voice --update-key' in a terminal.", "error");
+      ctx.ui.notify("No Deepgram API key found. Run /deepgram-key to store one.", "error");
       return;
     }
 
@@ -416,7 +421,7 @@ export default function (pi: ExtensionAPI) {
       if (activeCtx) {
         const message = wsOpened
           ? "Deepgram connection dropped while dictating"
-          : "Deepgram connection failed. If you rotated the key, run 'pi-voice --update-key'.";
+          : "Deepgram connection failed. If you rotated the key, run /deepgram-key.";
         activeCtx.ui.notify(message, "error");
       }
       cleanup();
@@ -546,6 +551,46 @@ export default function (pi: ExtensionAPI) {
     description: "Cancel voice dictation (discard transcript)",
     handler: async () => {
       cancelDictation();
+    },
+  });
+
+  pi.registerCommand("deepgram-key", {
+    description: "Store or rotate the Deepgram API key used for dictation",
+    handler: async (_args, ctx) => {
+      const entered = await ctx.ui.input(
+        "Deepgram API key",
+        "usage:write, Expiration: Never",
+      );
+      const apiKey = entered?.trim();
+      if (!apiKey) {
+        ctx.ui.notify("Deepgram API key was not changed.", "warning");
+        return;
+      }
+
+      const result = await validateDeepgramApiKey(apiKey);
+      if (!result.valid) {
+        if (result.status === 401) {
+          ctx.ui.notify(
+            "Deepgram rejected this key. Create a key with usage:write permission and Expiration set to Never.",
+            "error",
+          );
+        } else if (result.status === null) {
+          ctx.ui.notify("Could not reach Deepgram to validate the key; the stored credential was not changed.", "error");
+        } else {
+          ctx.ui.notify(
+            `Deepgram key validation returned HTTP ${result.status}; the stored credential was not changed.`,
+            "error",
+          );
+        }
+        return;
+      }
+
+      if (!storeDeepgramApiKey(apiKey)) {
+        ctx.ui.notify("Could not store the Deepgram API key in the login Keychain.", "error");
+        return;
+      }
+
+      ctx.ui.notify("Deepgram API key validated and stored. Dictation is ready.", "info");
     },
   });
 

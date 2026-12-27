@@ -9,8 +9,11 @@ import { DefaultPackageManager } from "../../node_modules/@earendil-works/pi-cod
 import { guardGitCommand } from "../extensions/git-guard.ts";
 import { environmentSecrets, redactText } from "../extensions/redact-secrets.ts";
 import { assistantText } from "../extensions/save-markdown.ts";
-import { deepgramKeychainLocation, resolveDeepgramApiKey } from "../extensions/dictate/deepgram-auth.ts";
-import { validateDeepgramApiKey } from "../../../bin/pi-deepgram-key.mjs";
+import {
+  deepgramKeychainLocation,
+  resolveDeepgramApiKey,
+  validateDeepgramApiKey,
+} from "../extensions/dictate/deepgram-auth.ts";
 
 test("daily settings select Sonnet 5.5 with medium effort", () => {
   const settings = JSON.parse(readFileSync(new URL("../settings.json", import.meta.url), "utf8"));

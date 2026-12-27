@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+dotfiles_dir=$(cd "$script_dir/../.." && pwd)
+
+link_path() {
+  local source=$1
+  local target=$2
+
+  mkdir -p "$(dirname "$target")"
+
+  if [ "$(realpath "$target" 2>/dev/null || true)" = "$(realpath "$source" 2>/dev/null || true)" ]; then
+    printf 'Already linked: %s\n' "$target"
+    return
+  fi
+
+  if [ -L "$target" ]; then
+    ln -sfn "$source" "$target"
+    printf 'Updated link: %s\n' "$target"
+    return
+  fi
+
+  if [ -e "$target" ]; then
+    printf 'Refusing to replace existing path: %s\n' "$target" >&2
+    exit 1
+  fi
+
+  ln -s "$source" "$target"
+  printf 'Linked: %s\n' "$target"
+}
+
+mkdir -p "$HOME/.local/bin"
+
+link_path "$dotfiles_dir/scripts/theme-set" "$HOME/.local/bin/theme-set"
+link_path "$dotfiles_dir/scripts/zed-php-formatter" "$HOME/.local/bin/zed-php-formatter"
+
+ghostty_bin="/Applications/Ghostty.app/Contents/MacOS/ghostty"
+if [ -x "$ghostty_bin" ]; then
+  link_path "$ghostty_bin" "$HOME/.local/bin/ghostty"
+fi
+
+pi_bin="$HOME/.pi/agent/bin/pi"
+if [ -x "$pi_bin" ]; then
+  link_path "$pi_bin" "$HOME/.local/bin/pi"
+fi
+
+lazygit_source="$dotfiles_dir/.config/lazygit/config.yml"
+lazygit_target="$HOME/Library/Application Support/lazygit/config.yml"
+if [ -f "$lazygit_source" ]; then
+  link_path "$lazygit_source" "$lazygit_target"
+fi

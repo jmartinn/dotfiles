@@ -36,7 +36,7 @@ stow .                             # respects .stow-local-ignore
 - `.zshrc`, `.gitconfig` — root-level dotfiles, stowed to `$HOME`
 - `brew/Brewfile` — package manifest
 - `scripts/run` + `scripts/runs/*` — setup automation (filterable, dry-runnable, idempotent)
-- `bin/` — small user scripts (`theme-set`, `ghostty` CLI symlink)
+- `scripts/theme-set`, `scripts/zed-php-formatter` — user commands linked into `~/.local/bin`
 - `Justfile` — daily task recipes
 
 ## Neovim Configuration

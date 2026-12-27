@@ -5,7 +5,7 @@ local M = {
 }
 
 function M.config()
-  -- `style` is rewritten by bin/theme-set (night/storm/moon).
+  -- `style` is rewritten by theme-set (night/storm/moon).
   require("tokyonight").setup {
     style = "night",
   }

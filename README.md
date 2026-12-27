@@ -51,11 +51,11 @@ CLAUDE.md        Guidance for Claude Code sessions
 
 ## GitHub pull requests in LazyGit
 
-The config lives in `.config/lazygit/config.yml`. On macOS, the tracked symlink
-at `Library/Application Support/lazygit/config.yml` lets Stow deploy it to
-LazyGit's standard config location. No shell environment setting is required;
-restart LazyGit after deployment. If Stow reports an existing config at that
-path, preserve any settings from it and move it aside before running Stow.
+The config lives in `.config/lazygit/config.yml`. On macOS, `scripts/runs/links`
+symlinks that file to `~/Library/Application Support/lazygit/config.yml`, which
+is LazyGit's standard config location. No shell environment setting is required;
+restart LazyGit after bootstrap. If a real config already exists at that path,
+preserve any settings from it and move it aside before running the links script.
 
 In the **Branches → Local branches** panel:
 

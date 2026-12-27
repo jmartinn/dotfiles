@@ -45,7 +45,7 @@ path=(
     $PNPM_HOME/bin
     $HOME/.config/composer/vendor/bin
     $HOME/.config/herd-lite/bin
-    $HOME/bin
+    $HOME/.pi/agent/bin
     $HOME/.local/bin
     $HOME/.opencode/bin
     $HOME/.cargo/bin

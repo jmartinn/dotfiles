@@ -54,9 +54,9 @@ clean:
     rm -rf .config/mole
     @echo "Cleaned: opencode/node_modules, intelephense, mole"
 
-# Switch Tokyo Night variant across Ghostty, tmux, Nvim, Zed (night|storm|moon|day)
+# Switch Tokyo Night variant across Ghostty, tmux, Nvim, Zed (night|storm|moon)
 theme variant:
-    ./bin/theme-set {{variant}}
+    ./scripts/theme-set {{variant}}
 
 # Show repo status
 status:

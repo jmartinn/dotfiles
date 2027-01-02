@@ -35,7 +35,6 @@ scripts/         Setup orchestration
   run            Entrypoint, supports filter + --dry
   runs/          Modular setup scripts (homebrew, fonts, ssh-gpg, …)
 Justfile         Day-to-day task runner
-CLAUDE.md        Guidance for Claude Code sessions
 ```
 
 ## Common tasks

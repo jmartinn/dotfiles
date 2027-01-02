@@ -85,7 +85,6 @@ setup_node() {
   if [ ! -f "$node_packages" ]; then
     log "Creating default pnpm global packages list"
     execute cat > "$node_packages" << 'EOF'
-@anthropic-ai/claude-code
 @prisma/language-server
 neovim
 turbo

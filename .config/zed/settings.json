@@ -80,13 +80,6 @@
   "agent_servers": {
     "cursor": {
       "type": "registry"
-    },
-    "claude-acp": {
-      "default_config_options": {
-        "mode": "acceptEdits",
-        "model": "default"
-      },
-      "type": "registry"
     }
   },
   "project_panel": {

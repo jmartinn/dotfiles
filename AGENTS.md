@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in this repository. `CLAUDE.md` points here — this is the single source of truth.
+Guidance for AI coding agents working in this repository.
 
 ## Repository Overview
 

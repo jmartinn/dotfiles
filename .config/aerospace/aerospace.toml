@@ -183,10 +183,6 @@ run = ['layout tiling', 'move-node-to-workspace 4']
 
 # A — AI assistants
 [[on-window-detected]]
-if.app-id = 'com.anthropic.claudefordesktop'
-run = 'move-node-to-workspace A'
-
-[[on-window-detected]]
 if.app-id = 'com.openai.chat'
 run = 'move-node-to-workspace A'
 

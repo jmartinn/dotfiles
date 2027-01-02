@@ -1,6 +1,5 @@
 execute brew list --cask
 aerospace
-claude
 discord
 firefox
 font-caskaydia-mono-nerd-font
